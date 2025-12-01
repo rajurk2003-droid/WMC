@@ -1,0 +1,72 @@
+.home-container {
+  height: 100vh;
+  width: 100%;
+  color: white;
+  background: #0d0d0d;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #00b7ff, #001b2e);
+  filter: blur(120px);
+  z-index: 0;
+  animation: pulse 6s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.4); opacity: 0.8; }
+}
+
+.title {
+  font-size: 50px;
+  z-index: 2;
+  font-weight: bold;
+}
+
+.title span {
+  color: #00b7ff;
+}
+
+.greet {
+  margin-top: 10px;
+  font-size: 24px;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+.subtitle {
+  margin-top: 15px;
+  font-size: 18px;
+  max-width: 600px;
+  opacity: 0.7;
+  z-index: 2;
+}
+
+.start-btn {
+  margin-top: 30px;
+  padding: 15px 30px;
+  background: #00b7ff;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 2;
+}
+
+.start-btn:hover {
+  background: #0098d1;
+  transform: scale(1.05);
+}
