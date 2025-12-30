@@ -1,0 +1,481 @@
+/* ================================
+   RESET & BASE
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #f5f7fa;
+  color: #1f2933;
+  line-height: 1.5;
+}
+
+/* ================================
+   GLOBAL UTILITIES
+================================ */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ================================
+   NAVBAR (GLOBAL)
+================================ */
+.navbar {
+  background: linear-gradient(90deg, #0b3c6d, #145da0);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.navbar-brand img {
+  height: 42px;
+}
+
+/* Toggle button */
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* Links container */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Links */
+.navbar-link {
+  color: #ffffff;
+  font-weight: 500;
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.navbar-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #1e88e5;
+  transition: width 0.25s ease;
+}
+
+.navbar-link:hover::after {
+  width: 100%;
+}
+
+/* Auth buttons */
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-outline {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-outline:hover {
+  background: #ffffff;
+  color: #0b3c6d;
+}
+
+.btn-primary {
+  padding: 0.45rem 1rem;
+  background: #1e88e5;
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 600;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: #156fc1;
+  transform: translateY(-1px);
+}
+
+/* ================================
+   RESPONSIVE NAVBAR
+================================ */
+@media (max-width: 768px) {
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #0b3c6d;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+    display: none;
+  }
+
+  .navbar-links.open {
+    display: flex;
+  }
+
+  .navbar-auth {
+    width: 100%;
+  }
+}
+/* USER ICON */
+.navbar-user {
+  position: relative;
+}
+
+.user-icon {
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* DROPDOWN */
+.profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background: #ffffff;
+  border-radius: 8px;
+  width: 180px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 2000;
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.4rem;
+  cursor: pointer;
+  color: #1f2933;
+  font-size: 0.9rem;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+  background: #f5f7fa;
+  border-radius: 4px;
+}
+
+.profile-header {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.logout-btn {
+  color: #d32f2f;
+  font-weight: 600;
+}
+/* ================================
+   HOME PAGE
+================================ */
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* ================================
+   CARD
+================================ */
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* ================================
+   HERO
+================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #0b3c6d;
+}
+
+.hero-subtitle {
+  margin-top: 1rem;
+  max-width: 520px;
+  color: #475569;
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-image img {
+  width: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+/* ================================
+   INFO SECTION
+================================ */
+.info {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.info h3 {
+  font-size: 1.6rem;
+  color: #0b3c6d;
+}
+
+.info-image img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* ================================
+   BUTTONS (REUSE)
+================================ */
+.btn-primary {
+  background: #1e88e5;
+  color: #ffffff;
+  padding: 0.75rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(30, 136, 229, 0.3);
+}
+
+.btn-outline {
+  border: 2px solid #1e88e5;
+  color: #1e88e5;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: #1e88e5;
+  color: #ffffff;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 900px) {
+  .hero,
+  .info {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image,
+  .info-image {
+    order: -1;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+}
+
+/* ================================
+   LEARNING PAGE (COURSES)
+================================ */
+
+.learning {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* HERO */
+.learning-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.learning-hero img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* GRID */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.8rem;
+}
+
+/* COURSE CARD */
+.course-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.course-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* CONTENT */
+.course-content {
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.course-category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1e88e5;
+  text-transform: uppercase;
+}
+
+.course-content h3 {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  color: #0b3c6d;
+}
+
+.course-content p {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+/* META */
+.course-meta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+/* FOOTER */
+.course-footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rating {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .learning-hero {
+    grid-template-columns: 1fr;
+  }
+}
+/* COURSE ACTIONS */
+.course-actions {
+  margin-top: 1.2rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.course-actions button {
+  flex: 1;
+  min-width: 120px;
+}
+

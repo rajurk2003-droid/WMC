@@ -1,0 +1,21 @@
+{
+  "type": "module",
+  "name": "wemakecorder-backend",
+  "version": "1.0.0",
+  "description": "Backend server for wemakecorder",
+  "main": "server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mongoose": "^9.0.2",
+    "morgan": "^1.10.0",
+    "resend": "^6.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
